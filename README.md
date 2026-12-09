@@ -68,8 +68,6 @@ The data originate from the \*\*UK Office for National Statistics (ONS)\*\*.
 
 | ONS series code | Description |
 
-|---|---|
-
 | D7F4 | CPI Goods Index |
 
 | D7F5 | CPI Services Index |
@@ -164,8 +162,6 @@ The workflow uses relative file paths and does not require manual data modificat
 
 | Location | Contents |
 
-|---|---|
-
 | `run\_all.R` | Master script for reproducing the full analysis |
 
 | `code/01\_inspect\_raw.R` | Inspect and validate original ONS CSV files |
@@ -194,7 +190,7 @@ The workflow uses relative file paths and does not require manual data modificat
 
 | `output/figures/` | Two generated research figures |
 
-| `paper/` | Research paper source and final PDF (to be added) |
+| `paper/` | Research paper source and final PDF |
 
 
 
@@ -203,8 +199,6 @@ The main research outputs are:
 
 
 | Output | Description |
-
-|---|---|
 
 | Table 1 | Historical inflation baselines, 2015–2019 |
 
@@ -232,5 +226,5 @@ The author executed the R scripts, inspected the generated results, and remains 
 
 
 
-All original statistical data were obtained from the Office for National Statistics. No AI-generated observations were used.
+All original statistical data were obtained from the Office for National Statistics.
 
