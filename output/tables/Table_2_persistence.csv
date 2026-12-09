@@ -1,0 +1,5 @@
+"measure","category","baseline_mean","threshold","months_elevated","total_months","share_elevated_pct","longest_streak_months"
+"CPI","Goods",0.67,2.67,34,70,48.6,27
+"CPI","Services",2.5,4.5,42,70,60,32
+"CPIH","Goods",0.67,2.67,34,70,48.6,27
+"CPIH","Services",2.29,4.29,44,70,62.9,44

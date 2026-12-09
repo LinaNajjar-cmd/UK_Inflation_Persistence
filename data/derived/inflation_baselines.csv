@@ -1,0 +1,5 @@
+"measure","category","variable","mean_2015_2019","sd_2015_2019","threshold_2pp","observations"
+"CPI","Goods","cpi_goods_inflation",0.671917701650496,1.96705522015901,2.6719177016505,60
+"CPI","Services","cpi_services_inflation",2.50120895778477,0.221328118773153,4.50120895778477,60
+"CPIH","Goods","cpih_goods_inflation",0.665906671216856,1.98730325733774,2.66590667121686,60
+"CPIH","Services","cpih_services_inflation",2.29067660525633,0.219729143406482,4.29067660525633,60

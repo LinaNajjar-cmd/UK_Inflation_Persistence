@@ -1,0 +1,7 @@
+"category","extra_pp","common_threshold","index_effect_months","baseline_effect_months","index_effect_streak","baseline_effect_streak"
+"Goods",1,1.67,0,0,0,0
+"Services",1,3.5,2,1,0,7
+"Goods",2,2.67,0,0,0,0
+"Services",2,4.5,0,2,9,3
+"Goods",3,3.67,0,0,0,0
+"Services",3,5.5,1,5,-2,5

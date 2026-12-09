@@ -1,0 +1,14 @@
+
+# RStudio temporary files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Operating system temporary files
+.DS_Store
+Thumbs.db
+
+# Temporary editor files
+*~
+*.tmp

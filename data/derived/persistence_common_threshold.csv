@@ -1,0 +1,7 @@
+"category","extra_pp","common_threshold","cpi_months","cpih_common_months","index_effect_months","baseline_effect_months","cpi_streak","cpih_common_streak","index_effect_streak","baseline_effect_streak"
+"Goods",1,1.6719177016505,49,49,0,0,33,33,0,0
+"Services",1,3.50120895778477,53,55,2,1,49,49,0,7
+"Goods",2,2.6719177016505,34,34,0,0,27,27,0,0
+"Services",2,4.50120895778477,42,42,0,2,32,41,9,3
+"Goods",3,3.6719177016505,24,24,0,0,24,24,0,0
+"Services",3,5.50120895778477,25,26,1,5,24,22,-2,5
