@@ -1,4 +1,3 @@
-
 # ==========================================================
 # BEEM136 - UK Inflation Persistence Project
 # Master script: reproduce all empirical results
@@ -93,7 +92,6 @@ expected_outputs <- c(
   "output/tables/Table_5_common_threshold.csv"
 )
 
-source("code/02_clean_merge.R")
 
 
 missing_outputs <- expected_outputs[
@@ -113,9 +111,3 @@ cat("\n====================================\n")
 cat("ALL SCRIPTS COMPLETED SUCCESSFULLY\n")
 cat("All expected outputs are present.\n")
 cat("====================================\n")
-
-
-
-
-
-
