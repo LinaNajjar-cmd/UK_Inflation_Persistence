@@ -1,63 +1,87 @@
-Measuring UK Inflation Persistence: CPI and CPIH Goods and Services, 2015–2026
-Overview
-This project began with a question I had while following the UK inflation debate, particularly the attention given to services inflation in the Financial Times: would our assessment of how long inflation stayed elevated change if we used CPIH rather than CPI?
+# Measuring UK Inflation Persistence: CPI and CPIH Goods and Services, 2015–2026
 
-I examine four monthly ONS series—CPI goods, CPI services, CPIH goods and CPIH services—and compare two straightforward duration measures:
-- Elevated months: the total number of months inflation exceeds a historical threshold.
-- Longest streak: the longest uninterrupted run of months above that threshold.
+## Overview
+
+This project began with a question I had while following the UK inflation debate, particularly the attention given to services inflation in the *Financial Times*: **would our assessment of how long inflation stayed elevated change if we used CPIH rather than CPI?**
+
+I examine four monthly Office for National Statistics (ONS) series—CPI goods, CPI services, CPIH goods and CPIH services—and compare two straightforward duration measures:
+
+- **Elevated months:** the total number of months inflation exceeds a historical threshold.
+- **Longest streak:** the longest uninterrupted run of months above that threshold.
+
 For the main results, each series is compared with its average year-on-year inflation rate in 2015–2019 plus 2 percentage points. I repeat the calculations at +1 and +3 percentage points, and then apply a common CPI-based threshold to CPI and CPIH within each category.
 
-The central result is that CPI and CPIH give the same duration statistics for goods at the thresholds considered, but different results for services. At the main threshold, the longest elevated services-inflation episode is 32 months under CPI and 44 months under CPIH. The common-threshold comparison helps show how much of that difference is associated with the inflation series and how much with the benchmark used.
+The central result is that CPI and CPIH give the same duration statistics for goods at the thresholds considered, but different results for services. At the main threshold, the longest elevated services-inflation episode is **32 months under CPI and 44 months under CPIH**. The common-threshold comparison helps show how much of that difference is associated with the inflation series and how much with the benchmark used.
 
-These are descriptive measures of time above a threshold, not estimates of autoregressive or structural inflation persistence and not causal effects.
-Requirements
-- Language: R 4.6.1 (2026-06-24); developed on Windows.
-- Packages: base R only. No additional R packages are needed.
-- Software: RStudio is optional. A terminal with Rscript available is sufficient.
-- Internet: not required for replication, because the original ONS files are included in data/raw/.
-Data
-All four series are monthly price indices, obtained from the UK Office for National Statistics (ONS) on 8 December 2026.
-ONS code	Series	Source
-D7F4	CPI goods index	ONS D7F4
-D7F5	CPI services index	ONS D7F5
-L52F	CPIH goods index	ONS L52F
-L52G	CPIH services index	ONS L52G
+These are descriptive measures of time above a threshold, **not** estimates of autoregressive or structural inflation persistence and **not** causal effects.
 
+## Requirements
 
-The original CSV files are kept unchanged in data/raw/. The scripts extract and align monthly observations, calculate annual inflation, and save the processed files in data/derived/.
-- Price-index sample: January 2014–October 2026 (154 monthly observations per series).
-- Year-on-year inflation sample: January 2015–October 2026 (142 observations), computed as 100 * (P[t] / P[t-12] - 1).
-- Historical baseline: January 2015–December 2019 (60 monthly inflation observations per series).
-- Persistence sample: January 2021–October 2026 (70 monthly observations per series).
-The 2020 observations remain in the full inflation dataset but are not part of either the pre-pandemic baseline or the persistence sample. The analysis uses each series' own baseline except in the explicitly labelled common-threshold check. An observation is counted as elevated only if inflation is strictly greater than the threshold.
-How to run
-From the root of the repository, run:
+- **Language:** R 4.6.1 (2026-06-24); developed and tested on Windows.
+- **Packages:** Base R only. No additional R packages or package installation are needed.
+- **Software:** RStudio is optional; a terminal with `Rscript` available is sufficient.
+- **Internet:** Not required for replication, because the original ONS files are included in `data/raw/`.
+- **Working directory:** Run the command below from the repository root.
+
+## Data
+
+All four series are monthly price indices from the UK Office for National Statistics, downloaded on **8 December 2026**. The ONS identifiers and original source pages are:
+
+| ONS code | Series | Original source |
+|---|---|---|
+| D7F4 | CPI goods index (2015 = 100) | [ONS D7F4](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7f4/mm23) |
+| D7F5 | CPI services index (2015 = 100) | [ONS D7F5](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7f5/mm23) |
+| L52F | CPIH goods index (2015 = 100) | [ONS L52F](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l52f/mm23) |
+| L52G | CPIH services index (2015 = 100) | [ONS L52G](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l52g/mm23) |
+
+The original downloaded CSV files are preserved without modification in `data/raw/`. The scripts extract and align the monthly observations, calculate annual inflation and save processed datasets in `data/derived/`.
+
+- **Price-index sample:** January 2014–October 2026 (154 monthly observations per series).
+- **Year-on-year inflation sample:** January 2015–October 2026 (142 observations), calculated as `100 * (P[t] / P[t-12] - 1)`.
+- **Historical baseline:** January 2015–December 2019 (60 monthly inflation observations per series).
+- **Persistence sample:** January 2021–October 2026 (70 monthly observations per series).
+
+The 2020 observations remain in the full inflation dataset but are excluded from the historical baseline and persistence sample. Each series uses its own historical baseline except in the explicitly labelled common-threshold check. An observation counts as elevated only when inflation is **strictly greater than** the threshold.
+
+## How to run
+
+From the **root of the repository**, run:
+
+```bash
 Rscript run_all.R
-On my Windows computer, using R 4.6.1, the full analysis took approximately 1.2 seconds (0.02 minutes) to complete. Runtime may vary across machines.
+```
 
-The run_all.R script executes the nine numbered scripts in code/. The workflow reads the original ONS CSV files, checks and merges the monthly observations, calculates annual inflation rates and historical baselines, and reproduces the derived datasets, tables and figures.
+On a Windows computer with R 4.6.1, execution took approximately **1.2 seconds (0.02 minutes)** in the original project and **5.3 seconds (0.09 minutes)** from a fresh GitHub clone. Runtime may vary across machines.
 
-All file paths are relative to the repository root. No manual editing of the original data is required.
+The master script executes the nine numbered R scripts in `code/` in sequence. It reads the original ONS CSV files, checks and merges the monthly observations, calculates annual inflation rates and historical baselines, and regenerates the datasets, tables and figures. All file paths are relative to the repository root; there is no need to edit or move the original data.
 
-A successful run ends with the following messages:
+A successful run ends with:
+
+```text
 ALL SCRIPTS COMPLETED SUCCESSFULLY
 All expected outputs are present.
-Output map
-The numbers below refer to the labels in the paper, which differ from two of the original R output filenames. All numerical results come from the scripts listed here.
-Paper item	Generated file	Script
-Table 1 — historical baselines	output/tables/Table_1_baseline_summary.csv	code/05_calculate_baselines.R
-Figure 1 — inflation trends	output/figures/Figure_1_inflation_trends.png	code/04_plot_inflation.R
-Table 2 — main persistence results	output/tables/Table_2_persistence.csv	code/06_measure_persistence.R
-Table 3 — threshold sensitivity	output/tables/Table_3_threshold_robustness.csv	code/07_threshold_robustness.R
-Figure 2 — CPIH minus CPI differences	output/figures/Figure_2_measure_sensitivity.png	code/08_compare_measures.R
-Table 4 — common-threshold comparison	output/tables/Table_5_common_threshold.csv	code/09_common_threshold.R
-Table A1 — CPIH minus CPI duration differences	output/tables/Table_4_measure_comparison.csv	code/08_compare_measures.R
+```
 
+## Output map
 
-The six regenerated analytical datasets are stored in data/derived/: ons_price_indices_monthly.csv, ons_inflation_monthly.csv, inflation_baselines.csv, persistence_results.csv, persistence_sensitivity.csv, and persistence_common_threshold.csv.
+The table and figure numbers below correspond to **the labels in the paper**. Two filenames retain their original R-script numbering; the mapping makes this explicit. Every numerical table and both figures are generated by R into `output/`.
 
-The final submission will also include the editable paper source and the compiled paper/paper.pdf in paper/.
-Use of AI tools
-I used ChatGPT to discuss the measurement approach, troubleshoot parts of the R workflow, review interpretations of the results, and help edit the paper and project documentation. I ran the scripts locally, checked the output tables and figures, and remain responsible for the code, calculations and conclusions.
+| Paper item | Generated file | Producing script |
+|---|---|---|
+| Table 1 — Historical baselines | [`output/tables/Table_1_baseline_summary.csv`](output/tables/Table_1_baseline_summary.csv) | [`code/05_calculate_baselines.R`](code/05_calculate_baselines.R) |
+| Figure 1 — Inflation trends | [`output/figures/Figure_1_inflation_trends.png`](output/figures/Figure_1_inflation_trends.png) | [`code/04_plot_inflation.R`](code/04_plot_inflation.R) |
+| Table 2 — Main persistence results | [`output/tables/Table_2_persistence.csv`](output/tables/Table_2_persistence.csv) | [`code/06_measure_persistence.R`](code/06_measure_persistence.R) |
+| Table 3 — Threshold sensitivity | [`output/tables/Table_3_threshold_robustness.csv`](output/tables/Table_3_threshold_robustness.csv) | [`code/07_threshold_robustness.R`](code/07_threshold_robustness.R) |
+| Figure 2 — CPIH minus CPI differences | [`output/figures/Figure_2_measure_sensitivity.png`](output/figures/Figure_2_measure_sensitivity.png) | [`code/08_compare_measures.R`](code/08_compare_measures.R) |
+| Table 4 — Common-threshold comparison | [`output/tables/Table_5_common_threshold.csv`](output/tables/Table_5_common_threshold.csv) | [`code/09_common_threshold.R`](code/09_common_threshold.R) |
+| Table A1 — CPIH minus CPI duration differences | [`output/tables/Table_4_measure_comparison.csv`](output/tables/Table_4_measure_comparison.csv) | [`code/08_compare_measures.R`](code/08_compare_measures.R) |
 
-The inflation data come from the ONS. No AI-generated data observations were used.
+The six regenerated analytical datasets are in `data/derived/`: `ons_price_indices_monthly.csv`, `ons_inflation_monthly.csv`, `inflation_baselines.csv`, `persistence_results.csv`, `persistence_sensitivity.csv` and `persistence_common_threshold.csv`.
+
+The editable paper is included as [`paper/research_project.docx`](paper/research_project.docx), alongside its compiled PDF, [`paper/paper.pdf`](paper/paper.pdf).
+
+## Use of AI tools
+
+I used **ChatGPT** to discuss the measurement approach, develop and debug parts of the R workflow, check interpretations of the results, and help edit the paper and project documentation. I ran the scripts locally, inspected the output tables and figures, and remain responsible for the code, calculations, interpretations and conclusions.
+
+The inflation observations come from the ONS. No AI-generated data observations were used.
